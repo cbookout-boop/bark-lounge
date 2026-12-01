@@ -6,6 +6,7 @@
   <meta name="description" content="Explore dog boarding, sitting, drop-in visits, and walking from The Bark Lounge & Co.">
   <title>The Bark Lounge &amp; Co. | Services</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,12 +25,12 @@
     <p class="eyebrow">Care options</p>
     <h2>Choose the care that fits your dog's day</h2>
     <div class="card-grid">
-      <article class="service-card"><h3>Overnight Boarding</h3><p>A welcoming home setting while you're out of town, with attention to feeding schedules, rest, and familiar routines.</p></article>
-      <article class="service-card"><h3>Dog Sitting</h3><p>Personal attention and companionship to help your dog feel comfortable while you're away.</p></article>
-      <article class="service-card"><h3>Drop-In Visits</h3><p>A scheduled check-in for meals, fresh water, potty breaks, and a little company during the day.</p></article>
-      <article class="service-card"><h3>Dog Walking</h3><p>A chance to stretch their legs, explore, and enjoy a walk at a pace that works for them.</p></article>
-      <article class="service-card"><h3>Meet &amp; Greets</h3><p>An opportunity to discuss your dog's needs, routines, and comfort before care begins.</p></article>
-      <article class="service-card"><h3>Personalized Care</h3><p>Care details are discussed in advance so expectations and your pup's needs are clear.</p></article>
+      <article class="service-card"><h3>Overnight Boarding</h3><p>A welcoming home setting while you're out of town, with attention to feeding schedules, rest, and familiar routines.</p><button class="details-toggle" type="button" aria-expanded="false" aria-controls="boarding-details">Show care details</button><div class="service-details" id="boarding-details" hidden><p>Before an overnight stay, we discuss feeding, sleep routines, medication instructions, and emergency contacts.</p></div></article>
+      <article class="service-card"><h3>Dog Sitting</h3><p>Personal attention and companionship to help your dog feel comfortable while you're away.</p><button class="details-toggle" type="button" aria-expanded="false" aria-controls="sitting-details">Show care details</button><div class="service-details" id="sitting-details" hidden><p>We review your dog's usual schedule, favorite activities, and the care instructions you want followed.</p></div></article>
+      <article class="service-card"><h3>Drop-In Visits</h3><p>A scheduled check-in for meals, fresh water, potty breaks, and a little company during the day.</p><button class="details-toggle" type="button" aria-expanded="false" aria-controls="drop-in-details">Show care details</button><div class="service-details" id="drop-in-details" hidden><p>Visits can include a meal, fresh water, a potty break, and a brief update about how your dog is doing.</p></div></article>
+      <article class="service-card"><h3>Dog Walking</h3><p>A chance to stretch their legs, explore, and enjoy a walk at a pace that works for them.</p><button class="details-toggle" type="button" aria-expanded="false" aria-controls="walking-details">Show care details</button><div class="service-details" id="walking-details" hidden><p>We confirm leash preferences, route considerations, and your dog's pace before the walk.</p></div></article>
+      <article class="service-card"><h3>Meet &amp; Greets</h3><p>An opportunity to discuss your dog's needs, routines, and comfort before care begins.</p><button class="details-toggle" type="button" aria-expanded="false" aria-controls="meet-greet-details">Show care details</button><div class="service-details" id="meet-greet-details" hidden><p>We can talk through your requested dates, your dog's routine, and any questions about the service.</p></div></article>
+      <article class="service-card"><h3>Personalized Care</h3><p>Care details are discussed in advance so expectations and your pup's needs are clear.</p><button class="details-toggle" type="button" aria-expanded="false" aria-controls="personalized-details">Show care details</button><div class="service-details" id="personalized-details" hidden><p>We confirm care instructions and expectations before each booking so your dog receives consistent attention.</p></div></article>
     </div>
   </section>
   <section class="panel">

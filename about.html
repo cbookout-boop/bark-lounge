@@ -6,6 +6,7 @@
   <meta name="description" content="Learn about The Bark Lounge & Co. and how to inquire about dog care in Dallas, Texas.">
   <title>The Bark Lounge &amp; Co. | About &amp; Contact</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,6 +44,49 @@
     <div id="contact-details">
       <div class="info-card"><h3>Location</h3><p>Dallas, Texas</p></div>
       <div class="info-card"><h3>Booking inquiries</h3><p>Please use your established business contact method to inquire about availability and scheduling.</p></div>
+    </div>
+
+    <div class="inquiry-demo">
+      <h3>Booking inquiry form</h3>
+      <p id="form-note">This form demonstrates browser-side validation for the class project. It does not send or store your information.</p>
+      <p class="required-note">Fields marked with <span aria-hidden="true">*</span> are required.</p>
+      <form id="inquiry-form" novalidate aria-describedby="form-note">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="customer-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" required aria-describedby="customer-name-error" aria-invalid="false">
+            <p class="field-error" id="customer-name-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="customer-email">Email address <span aria-hidden="true">*</span></label>
+            <input id="customer-email" name="email" type="email" autocomplete="email" required aria-describedby="customer-email-error" aria-invalid="false">
+            <p class="field-error" id="customer-email-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="dog-name">Dog's name <span aria-hidden="true">*</span></label>
+            <input id="dog-name" name="dog-name" type="text" required aria-describedby="dog-name-error" aria-invalid="false">
+            <p class="field-error" id="dog-name-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="care-service">Service needed <span aria-hidden="true">*</span></label>
+            <select id="care-service" name="service" required aria-describedby="care-service-error" aria-invalid="false">
+              <option value="">Choose a service</option>
+              <option value="boarding">Overnight boarding</option>
+              <option value="sitting">Dog sitting</option>
+              <option value="drop-ins">Drop-in visits</option>
+              <option value="walking">Dog walking</option>
+            </select>
+            <p class="field-error" id="care-service-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="care-details">Tell us a little about your dog's care needs <span aria-hidden="true">*</span></label>
+            <textarea id="care-details" name="care-details" rows="4" required aria-describedby="care-details-error" aria-invalid="false"></textarea>
+            <p class="field-error" id="care-details-error" aria-live="polite"></p>
+          </div>
+        </div>
+        <button class="button-link form-submit" type="submit">Check inquiry form</button>
+        <p class="form-status" id="inquiry-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
