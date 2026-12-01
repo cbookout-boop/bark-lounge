@@ -1,0 +1,91 @@
+// The Bark Lounge & Co. | JavaScript interactions for the class project
+
+// Show or hide extra service information without reloading the page.
+// Native buttons work with Tab, Enter, and Space.
+document.querySelectorAll(".details-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const details = document.querySelector(
+      `#${button.getAttribute("aria-controls")}`
+    );
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", String(!isExpanded));
+    button.textContent = isExpanded ? "Show care details" : "Hide care details";
+    details.hidden = isExpanded;
+  });
+});
+
+// Show form errors in the page, prevent invalid submissions,
+// and clear each error when the user corrects that field.
+const inquiryForm = document.querySelector("#inquiry-form");
+
+if (inquiryForm) {
+  const requiredFields = inquiryForm.querySelectorAll("[required]");
+  const inquiryStatus = inquiryForm.querySelector("#inquiry-status");
+
+  function getErrorMessage(field) {
+    if (field.validity.valueMissing) {
+      return "Please complete this required field.";
+    }
+
+    if (field.type === "email" && field.validity.typeMismatch) {
+      return "Please enter a valid email address.";
+    }
+
+    return "Please check this field.";
+  }
+
+  function showFieldError(field) {
+    const errorMessage = inquiryForm.querySelector(`#${field.id}-error`);
+    errorMessage.textContent = getErrorMessage(field);
+    field.setAttribute("aria-invalid", "true");
+  }
+
+  function clearFieldError(field) {
+    const errorMessage = inquiryForm.querySelector(`#${field.id}-error`);
+    errorMessage.textContent = "";
+    field.setAttribute("aria-invalid", "false");
+  }
+
+  function updateFieldError(field) {
+    if (field.getAttribute("aria-invalid") === "true") {
+      if (field.validity.valid) {
+        clearFieldError(field);
+      } else {
+        showFieldError(field);
+      }
+    }
+  }
+
+  requiredFields.forEach((field) => {
+    field.addEventListener("input", () => updateFieldError(field));
+    field.addEventListener("change", () => updateFieldError(field));
+  });
+
+  inquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    inquiryStatus.textContent = "";
+
+    let firstInvalidField = null;
+
+    requiredFields.forEach((field) => {
+      if (!field.validity.valid) {
+        showFieldError(field);
+        if (!firstInvalidField) {
+          firstInvalidField = field;
+        }
+      } else {
+        clearFieldError(field);
+      }
+    });
+
+    if (firstInvalidField) {
+      inquiryStatus.textContent = "Please correct the highlighted fields.";
+      firstInvalidField.focus();
+      return;
+    }
+
+    inquiryStatus.textContent =
+      "The required fields are complete. This class project form does not send or store the information.";
+  });
+}
