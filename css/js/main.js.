@@ -1,0 +1,156 @@
+"use strict";
+
+const filters = document.querySelectorAll("[data-filter]");
+
+const cards = document.querySelectorAll("[data-category]");
+
+const filterStatus = document.querySelector("#filter-status");
+
+filters.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    const selected = button.dataset.filter;
+
+    let count = 0;
+
+    filters.forEach((item) => {
+
+      item.setAttribute("aria-pressed", String(item === button));
+
+    });
+
+    cards.forEach((card) => {
+
+      const visible =
+
+        selected === "all" || card.dataset.category === selected;
+
+      card.hidden = !visible;
+
+      if (visible) {
+
+        count += 1;
+
+      }
+
+    });
+
+    if (filterStatus) {
+
+      filterStatus.textContent = `${count} projects shown.`;
+
+    }
+
+  });
+
+});
+
+const form = document.querySelector("#contact-form");
+
+if (form) {
+
+  const fields = [
+
+    [form.querySelector("#name"), "Please enter your name."],
+
+    [form.querySelector("#subject"), "Please choose a subject."],
+
+    [form.querySelector("#message"), "Please enter a message."]
+
+  ];
+
+  const status = document.querySelector("#form-status");
+
+  const draft = document.querySelector("#draft-link");
+
+  let attempted = false;
+
+  function validate(field, message) {
+
+    const invalid = !field.value.trim();
+
+    field.setAttribute("aria-invalid", String(invalid));
+
+    document.querySelector(`#${field.id}-error`).textContent =
+
+      invalid ? message : "";
+
+    return !invalid;
+
+  }
+
+  fields.forEach(([field, message]) => {
+
+    field.addEventListener("input", () => {
+
+      draft.hidden = true;
+
+      draft.removeAttribute("href");
+
+      status.textContent = "";
+
+      if (attempted) {
+
+        validate(field, message);
+
+      }
+
+    });
+
+  });
+
+  form.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    attempted = true;
+
+    const invalid = fields.filter(
+
+      ([field, message]) => !validate(field, message)
+
+    );
+
+    draft.hidden = true;
+
+    if (invalid.length) {
+
+      status.textContent = "Please complete the highlighted fields.";
+
+      invalid[0][0].focus();
+
+      return;
+
+    }
+
+    const [name, subject, message] = fields.map(
+
+      ([field]) => field.value.trim()
+
+    );
+
+    const params = new URLSearchParams({
+
+      title: subject,
+
+      body: `From: ${name}\n\n${message}`
+
+    });
+
+    draft.href =
+
+      `https://github.com/cbookout-boop/cody-bookout-portfolio/issues/new?${params}`;
+
+    draft.hidden = false;
+
+    status.textContent =
+
+      "Your public GitHub issue draft is ready to review.";
+
+  });
+
+  form.hidden = false;
+
+}
+
