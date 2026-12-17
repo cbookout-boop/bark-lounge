@@ -1,0 +1,319 @@
+:root {
+
+  color-scheme: light;
+
+  --paper: #faf7f0;
+
+  --ink: #222222;
+
+  --green: #234536;
+
+  --gold: #b6985b;
+
+  --white: #ffffff;
+
+  --error: #9c2525;
+
+  --heading: "Cormorant Garamond", Georgia, serif;
+
+  --body: "Inter", Arial, sans-serif;
+
+}
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+[hidden] {
+
+  display: none !important;
+
+}
+
+body {
+
+  margin: 0;
+
+  background: var(--paper);
+
+  color: var(--ink);
+
+  font-family: var(--body);
+
+  line-height: 1.6;
+
+}
+
+a {
+
+  color: var(--green);
+
+  text-underline-offset: .2em;
+
+}
+
+a:hover {
+
+  text-decoration-thickness: 2px;
+
+}
+
+:focus-visible {
+
+  outline: 3px solid var(--green);
+
+  outline-offset: 4px;
+
+}
+
+.shell {
+
+  width: min(100% - 2rem, 72rem);
+
+  margin-inline: auto;
+
+}
+
+.skip-link {
+
+  position: absolute;
+
+  top: .5rem;
+
+  left: .5rem;
+
+  z-index: 2;
+
+  padding: .6rem 1rem;
+
+  background: var(--white);
+
+  transform: translateY(-180%);
+
+}
+
+.skip-link:focus {
+
+  transform: translateY(0);
+
+}
+
+.site-header {
+
+  border-bottom: 1px solid var(--gold);
+
+}
+
+.header-inner {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: .6rem;
+
+  padding-block: 1rem;
+
+}
+
+.brand {
+
+  font-family: var(--heading);
+
+  font-weight: 700;
+
+  font-size: 1.6rem;
+
+  text-decoration: none;
+
+  line-height: 1.1;
+
+}
+
+.brand span {
+
+  display: block;
+
+  font: 600 .72rem var(--body);
+
+  letter-spacing: .14em;
+
+  text-transform: uppercase;
+
+  margin-top: .3rem;
+
+}
+
+.nav-list {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: .3rem 1rem;
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+
+}
+
+.nav-list a {
+
+  display: inline-block;
+
+  padding: .35rem 0;
+
+  font-size: .9rem;
+
+  text-decoration: none;
+
+}
+
+.nav-list a[aria-current="page"] {
+
+  border-bottom: 2px solid var(--green);
+
+  font-weight: 700;
+
+}
+
+h1, h2, h3 {
+
+  font-family: var(--heading);
+
+  color: var(--green);
+
+  line-height: 1.1;
+
+  margin: 0 0 .65rem;
+
+}
+
+h1 {
+
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+
+  font-weight: 600;
+
+}
+
+h2 {
+
+  font-size: clamp(2rem, 4vw, 3rem);
+
+  font-weight: 600;
+
+}
+
+h3 {
+
+  font-size: 1.7rem;
+
+  font-weight: 700;
+
+}
+
+p {
+
+  margin: 0 0 1rem;
+
+}
+
+.hero, .page-intro {
+
+  padding-block: 2.5rem;
+
+  max-width: 48rem;
+
+}
+
+.hero {
+
+  border-bottom: 2px solid var(--gold);
+
+}
+
+.eyebrow {
+
+  color: var(--green);
+
+  font-weight: 700;
+
+  font-size: .75rem;
+
+  letter-spacing: .13em;
+
+  text-transform: uppercase;
+
+  margin-bottom: .55rem;
+
+}
+
+.lead {
+
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+
+  font-weight: 500;
+
+  color: var(--green);
+
+}
+
+.button, .filters button {
+
+  display: inline-block;
+
+  border: 2px solid var(--green);
+
+  border-radius: .3rem;
+
+  padding: .65rem 1rem;
+
+  font: 600 1rem var(--body);
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+}
+
+.button {
+
+  background: var(--green);
+
+  color: var(--white);
+
+}
+
+.button:hover {
+
+  background: #183226;
+
+}
+
+.section {
+
+  padding-block: 2rem 3rem;
+
+}
+
+.card-grid {
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 1rem;
+
+}
+
+.card {
+
+  background: var(--white);
+
+...
