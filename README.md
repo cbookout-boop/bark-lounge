@@ -1,4 +1,4 @@
-# The Bark Lounge & Co. — WGU Web Development Assignment
+# The Bark Lounge & Co. — CAMPUS Web Development Assignment
 
 ## Pages
 - `index.html` — Home page
